@@ -1,0 +1,280 @@
+
+<section class="dashboard">
+
+    <!-- ========================================= -->
+    <!-- HEADER -->
+    <!-- ========================================= -->
+
+    <div class="dashboard-header">
+
+        <div class="header-left">
+
+            <h1><img src="assets/book.ico" alt="" width="60" height="60"> BOOKflix Dashboard</h1>
+
+            <p>Administration de la bibliothèque</p>
+
+        </div>
+
+        <div class="header-right">
+
+            <button class="btn-home" type="button" (click)="goTo('/', false)">
+
+                🏠 Accueil
+
+            </button>
+
+            <button class="btn-logout" type="button" (click)="logout()">
+
+                🚪 Déconnexion
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- STATISTIQUES -->
+    <!-- ========================================= -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h2>{{bookStore.count()}}</h2>
+
+            <span>Livres</span>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>{{authorStore.authors().length}}</h2>
+
+            <span>Auteurs</span>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>{{categoryStore.categorys().length}}</h2>
+
+            <span>Catégories</span>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>{{userStore.allUser().length}}</h2>
+
+            <span>Utilisateurs</span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- ACTION -->
+    <!-- ========================================= -->
+
+    <div class="actions">
+
+        <button (click)="openDialog('book',null,false)">
+
+            + Ajouter Livre
+
+        </button>
+
+        <button (click)="openDialog('category',null,false)">
+
+            + Ajouter Catégorie
+
+        </button>
+
+        <button (click)="openDialog('author',null,false)">
+
+            + Ajouter Auteur
+
+        </button>
+        <button (click)="openDialog('type',null,false)">
+
+            + Ajouter type
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- CONTENU -->
+    <!-- ========================================= -->
+
+    <div class="content">
+
+
+
+        <!-- ========================================= -->
+        <!-- UTILISATEURS -->
+        <!-- ========================================= -->
+
+        <section class="panel">
+
+            <div class="panel-title">
+
+                <h2>👤 Utilisateurs</h2>
+
+            </div>
+
+
+
+            <div class="filter">
+
+                <input
+                    type="text"
+                    placeholder="Recherche utilisateur...">
+
+                <select>
+
+                    <option>Tous les niveaux</option>
+
+                    <option>Niveau 1</option>
+
+                    <option>Niveau 2</option>
+
+                    <option>Niveau 3</option>
+
+                    <option>Niveau 4</option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="list">
+
+                
+                @if(loadingUser()){
+                    <div class="spin">
+                        <mat-spinner class="white-spinner" [diameter]="80" [strokeWidth]="50"></mat-spinner>
+                        <p>chargement...</p>
+                    </div>
+                }@else {
+                    @for (item of userStore.allUser(); track item.id) {
+                        <div class="user-item">
+
+                            <div class="user-name">
+
+                                <strong>{{item.firstname}}</strong>
+
+                                <span>{{item.lastname}}</span>
+
+                            </div>
+
+                            <div class="user-level">
+
+                                Niveau {{item.level}}
+
+                            </div>
+
+                            <button>
+
+                                Détail
+
+                            </button>
+
+                        </div>
+                    }
+                }
+
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- ========================================= -->
+        <!-- LIVRES -->
+        <!-- ========================================= -->
+
+        <section class="panel">
+
+            <div class="panel-title">
+
+                <h2>📚 Livres</h2>
+
+            </div>
+
+
+
+            <div class="filter">
+
+                <input
+                    type="text"
+                    placeholder="Recherche livre...">
+
+                <select>
+
+                    <option>Tous les niveaux</option>
+
+                    <option>Niveau 1</option>
+
+                    <option>Niveau 2</option>
+
+                    <option>Niveau 3</option>
+
+                    <option>Niveau 4</option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="list">
+                @if(bookStore.isLoading()){
+                    <div class="spin">
+                        <mat-spinner class="white-spinner" [diameter]="80" [strokeWidth]="50"></mat-spinner>
+                        <p>chargement...</p>
+                    </div>
+                }@else {
+                    @for (item of bookStore.books(); track item.book.id) {
+                        <div class="book-item">
+
+                            <img [src]="item.image">
+
+                            <div class="book-info">
+
+                                <strong>{{item.book.title}}</strong>
+
+                                <span>Niveau {{item.book.level}}</span>
+
+                            </div>
+
+                            <div class="book-action">
+
+                                <button (click)="updateBook(item)">✏️</button>
+
+                                <button>🗑️</button>
+
+                            </div>
+
+                        </div>
+                    }
+                }
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>

@@ -1,0 +1,279 @@
+/* ================================================= */
+/* AUTHORS */
+/* ================================================= */
+
+.load{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.authors{
+
+    width:100%;
+
+    box-sizing:border-box;
+
+    padding:100px 5%;
+
+    background:#0b0b0b;
+
+}
+
+
+
+/* TITRE */
+
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:60px;
+
+}
+
+
+.section-title span{
+
+    color:#d4af37;
+
+    text-transform:uppercase;
+
+    letter-spacing:4px;
+
+}
+
+
+.section-title h2{
+
+    color:white;
+
+    font-size:42px;
+
+    margin:15px 0;
+
+}
+
+
+.section-title p{
+
+    color:#888;
+
+}
+
+
+
+
+
+/* CAROUSEL */
+
+
+.carousel{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:30px;
+
+}
+
+
+
+.author-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,250px);
+
+    gap:30px;
+
+}
+
+
+
+
+
+
+/* CARD */
+
+
+.author-card{
+
+    background:#181818;
+
+    border-radius:25px;
+
+    padding:30px 20px;
+
+    text-align:center;
+
+    border:1px solid #292929;
+
+    transition:.3s;
+
+}
+
+
+
+.author-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#d4af37;
+
+}
+
+
+
+
+/* IMAGE */
+
+
+.author-card img{
+
+    width:130px;
+
+    height:130px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid #d4af37;
+
+}
+
+
+
+
+
+.author-card h3{
+
+    color:white;
+
+    margin:20px 0 5px;
+
+}
+
+
+
+.author-card span{
+
+    color:#d4af37;
+
+}
+
+
+
+.author-card p{
+
+    color:#888;
+
+}
+
+
+
+
+
+/* BUTTON */
+
+
+.author-card button{
+
+    margin-top:15px;
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:25px;
+
+    background:#d4af37;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+
+
+
+
+/* ARROWS */
+
+
+.arrow{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:#d4af37;
+
+    font-size:25px;
+
+    cursor:pointer;
+
+}
+
+
+
+
+
+/* PAGINATION */
+
+
+.pagination{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-top:40px;
+
+}
+
+
+
+.pagination div{
+
+    width:35px;
+
+    height:35px;
+
+    border-radius:8px;
+
+    background:#222;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+
+.pagination .active{
+
+    background:#d4af37;
+
+    color:black;
+
+}

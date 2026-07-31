@@ -1,0 +1,240 @@
+<app-header></app-header>
+<section class="books-page">
+
+
+    <!-- ========================================= -->
+    <!-- HEADER DE LA PAGE -->
+    <!-- ========================================= -->
+
+    <div class="books-title">
+
+        <span>
+            BIBLIOTHÈQUE
+        </span>
+
+        <h1>
+            Tous les livres disponibles
+        </h1>
+
+        <p>
+            Explorez notre catalogue et trouvez le livre
+            qui correspond à vos envies.
+        </p>
+
+    </div>
+
+
+
+
+    <!-- ========================================= -->
+    <!-- CONTENU PRINCIPAL -->
+    <!-- ========================================= -->
+
+
+    <div class="books-content">
+
+
+
+        <!-- ===================================== -->
+        <!-- CATEGORIES GAUCHE -->
+        <!-- ===================================== -->
+
+
+        <aside class="category-sidebar">
+
+
+            <h2>
+
+                Catégories
+
+            </h2>
+
+
+
+            <ul>
+                    <li [class.active]="id_category() == ''" (click)="searchCateg('')">
+
+                        📚 Tous les livres
+
+                    </li>
+                @for (item of categoryStore.categorys(); track $index) {
+                    <li [class.active]="item.id == id_category()"
+                    (click)="searchCateg(item.id)">
+
+                        {{item.name}}
+
+                    </li>
+                }
+            </ul>
+
+
+
+            <!-- Filtre supplémentaire -->
+
+            <div class="level-filter">
+
+
+                <h3>
+
+                    Niveau
+
+                </h3>
+
+
+                <label>
+
+                    <input type="checkbox">
+
+                    Niveau 1
+
+                </label>
+
+
+                <label>
+
+                    <input type="checkbox">
+
+                    Niveau 2
+
+                </label>
+
+
+                <label>
+
+                    <input type="checkbox">
+
+                    Niveau 3
+
+                </label>
+
+
+                <label>
+
+                    <input type="checkbox">
+
+                    Niveau 4
+
+                </label>
+
+
+            </div>
+
+
+
+        </aside>
+
+
+
+
+
+        <!-- ===================================== -->
+        <!-- LISTE LIVRES DROITE -->
+        <!-- ===================================== -->
+
+
+        <div class="books-list">
+
+
+
+            <!-- Recherche -->
+
+            <div class="books-search">
+
+                <form [formGroup]="searchForm" (ngSubmit)="searchvalue()">
+                    <input
+                        type="text"
+                        placeholder="Rechercher un livre..." formControlName="sr">
+
+                    <button type="submit"
+                    >Chercher</button>
+                </form>
+
+
+
+            </div>
+
+
+
+
+
+
+            <!-- CARTES LIVRES -->
+
+        @if (bookStore.isLoading()) {
+        <div class="load">
+            <mat-spinner class="white-spinner" [diameter]="50" [strokeWidth]="5"></mat-spinner>
+        </div>
+        }@else {
+            <div class="books-grid">
+
+                @for (item of bookStore.books(); track $index) {
+                <div class="book-card" (click)="goToDetailBook(item.book.id)">
+
+
+                    <img [src]="item.image">
+                    <h3>
+                        {{item.book.title}}
+                    </h3>
+
+                    <p>{{item.category}}</p>
+                    <span>Niveau {{item.book.level}}</span>
+                </div>
+                }
+            </div>
+        }
+
+
+
+
+            <!-- ================================= -->
+            <!-- PAGINATION -->
+            <!-- ================================= -->
+
+
+            <div class="pagination">
+
+                @if(showBack()){
+                    <button type="button" (click)="backPage()">
+
+                        ❮ Précédent
+
+                    </button>
+                }
+
+
+                <div class="pages">
+
+
+                    @for (item of numbers(); track $index) {
+                        <button [class.active]="item == (pageRead()+1)"
+                        (click)="changePage(item)">{{item}}</button>
+                    }
+
+                </div>
+
+
+                @if(showNext()){
+                    <button type="button" (click)="nextPage()">
+
+                        Suivant ❯
+
+                    </button>
+                }   
+
+
+
+            </div>
+
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+</section>
+<app-footer></app-footer>

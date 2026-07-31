@@ -1,0 +1,135 @@
+<!-- ================================================= -->
+<!-- NEW BOOKS -->
+<!-- ================================================= -->
+
+
+<section class="new-books">
+
+
+    <!-- TITRE -->
+
+    <div class="section-title">
+
+
+        <span>
+            Derniers ajouts
+        </span>
+
+
+        <h2>
+            Nouveaux livres
+        </h2>
+
+
+        <p>
+            Découvrez les nouveaux ouvrages disponibles
+            dans notre bibliothèque.
+        </p>
+
+
+    </div>
+
+
+
+
+
+    <!-- CAROUSEL -->
+
+
+    <div class="carousel">
+
+
+
+        <!-- PRECEDENT -->
+
+
+        <button class="arrow left">
+
+            ❮
+
+        </button>
+
+
+
+
+
+    @if (loading()) {
+        <div class="load">
+            <mat-spinner class="white-spinner" [diameter]="50" [strokeWidth]="5"></mat-spinner>
+        </div>
+
+
+        <!-- LIVRES -->
+    }@else {
+
+
+        <div class="book-container">
+            @for (item of bookAndImage(); track $index) {
+                <div class="book-card" (click)="goToDetailBook(item.book.id)">
+                    <div class="image">
+                        <img [src]="item.image">
+
+                        <span class="badge">Nouveau</span>
+                    </div>
+                    <div class="info">
+                        <span>
+                            {{item.category}}
+                        </span>
+                        <h3>
+                            {{item.book.title}}
+                        </h3>
+                        <p>
+                            {{item.author}}
+                        </p>
+                        <small>
+                            📅 Ajouté récemment
+                        </small>
+
+                        <button class="view">
+
+                            Voir le livre
+
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+
+
+
+        <!-- SUIVANT -->
+
+
+        <button class="arrow right">
+
+            ❯
+
+        </button>
+
+
+
+    </div>
+
+
+
+
+
+
+    <!-- PAGINATION -->
+
+
+    <div class="pagination">
+
+
+        @for (item of numbers(); track $index) {
+            <div class="active">
+                {{item}}
+            </div>
+        }
+    </div>
+
+
+
+</section>

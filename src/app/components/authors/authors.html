@@ -1,0 +1,122 @@
+<!-- ================================================= -->
+<!-- AUTHORS -->
+<!-- ================================================= -->
+
+<section class="authors">
+
+
+    <!-- TITRE -->
+
+    <div class="section-title">
+
+        <span>
+            Découvrir
+        </span>
+
+        <h2>
+            Auteurs populaires
+        </h2>
+
+        <p>
+            Explorez les écrivains et experts les plus appréciés.
+        </p>
+
+    </div>
+
+
+
+    <!-- CAROUSEL -->
+
+    <div class="carousel">
+
+
+        <!-- PRECEDENT -->
+
+        <button class="arrow">
+
+            ❮
+
+        </button>
+
+    @if (authorStore.isLoading()) {
+        <div class="load">
+            <mat-spinner class="white-spinner" [diameter]="50" [strokeWidth]="5"></mat-spinner>
+        </div>
+
+
+        <!-- LIVRES -->
+    }@else {
+
+
+        <!-- AUTEURS -->
+
+        <div class="author-container">
+
+            @for (item of authorStore.authorAndBook(); track $index) {
+                <div class="author-card">
+                    <h3>
+                        {{item.author.name}}
+                    </h3>
+
+                    <span>
+                        {{item.author.country}}
+                    </span>
+                    <p>
+                        {{item.count}} livres
+                    </p>
+
+                    <button>Ces livres</button>
+                </div>
+
+            }
+        </div>
+
+    }
+
+
+
+
+        <!-- SUIVANT -->
+
+
+        <button class="arrow">
+
+            ❯
+
+        </button>
+
+
+
+    </div>
+
+
+
+
+
+
+    <!-- PAGINATION -->
+
+
+    <div class="pagination">
+
+
+        <div class="active">
+            1
+        </div>
+
+
+        <div>
+            2
+        </div>
+
+
+        <div>
+            3
+        </div>
+
+
+    </div>
+
+
+
+</section>

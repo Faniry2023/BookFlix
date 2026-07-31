@@ -1,0 +1,386 @@
+/* ================================================= */
+/* NEW BOOKS */
+/* ================================================= */
+
+
+.new-books{
+
+    width:100%;
+
+    box-sizing:border-box;
+
+    padding:100px 5%;
+
+    background:#111;
+
+}
+
+
+
+
+
+/* TITRE */
+
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:60px;
+
+}
+
+
+
+.section-title span{
+
+    color:#d4af37;
+
+    text-transform:uppercase;
+
+    letter-spacing:4px;
+
+}
+
+
+
+.section-title h2{
+
+    color:white;
+
+    font-size:42px;
+
+    margin:15px 0;
+
+}
+
+
+
+.section-title p{
+
+    color:#888;
+
+}
+
+
+
+
+
+
+/* CAROUSEL */
+
+
+.carousel{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:30px;
+
+}
+
+
+
+.book-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,250px);
+
+    gap:30px;
+
+}
+
+
+
+
+
+/* CARD */
+
+
+.book-card{
+
+    background:#181818;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    border:1px solid #292929;
+
+    transition:.3s;
+
+}
+
+
+
+.book-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#d4af37;
+
+}
+
+
+
+
+
+
+/* IMAGE */
+
+
+.image{
+
+    height:280px;
+
+    position:relative;
+
+}
+
+
+
+.image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+
+
+
+.badge{
+
+    position:absolute;
+
+    top:15px;
+
+    left:15px;
+
+    background:#d4af37;
+
+    color:black;
+
+    padding:7px 15px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+
+}
+
+
+
+
+
+
+/* INFO */
+
+
+.info{
+
+    padding:20px;
+
+}
+
+
+
+.info span{
+
+    color:#d4af37;
+
+    font-size:14px;
+
+}
+
+
+
+.info h3{
+
+    color:white;
+
+    font-size:20px;
+
+    margin:10px 0;
+
+}
+
+
+
+.info p{
+
+    color:#888;
+
+}
+
+
+
+.info small{
+
+    display:block;
+
+    color:#777;
+
+    margin:15px 0;
+
+}
+
+
+
+
+
+/* BUTTON */
+
+
+.view{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:25px;
+
+    background:#d4af37;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+
+
+
+
+
+/* FLECHES */
+
+
+.arrow{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:#d4af37;
+
+    color:black;
+
+    font-size:25px;
+
+    cursor:pointer;
+
+}
+
+
+
+.arrow:hover{
+
+    transform:scale(1.1);
+
+}
+
+
+
+
+
+
+/* PAGINATION */
+
+
+.pagination{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-top:40px;
+
+}
+
+
+
+.pagination div{
+
+    width:35px;
+
+    height:35px;
+
+    border-radius:8px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#222;
+
+    color:white;
+
+}
+
+
+
+.pagination .active{
+
+    background:#d4af37;
+
+    color:black;
+
+}
+.load{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+
+/* RESPONSIVE */
+
+
+@media(max-width:1200px){
+
+
+.book-container{
+
+grid-template-columns:repeat(2,250px);
+
+}
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+.book-container{
+
+grid-template-columns:250px;
+
+}
+
+
+}

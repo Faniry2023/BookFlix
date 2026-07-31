@@ -1,0 +1,114 @@
+<!-- ================================================= -->
+<!-- BEST SELLER -->
+<!-- ================================================= -->
+
+<section class="best-seller">
+
+
+    <!-- TITRE -->
+
+    <div class="section-title">
+
+        <span>Populaire</span>
+
+        <h2>Meilleures ventes</h2>
+
+        <p>
+            Les livres les plus appréciés par nos lecteurs.
+        </p>
+
+    </div>
+
+
+
+    <!-- CAROUSEL -->
+
+    <div class="carousel">
+
+
+        <!-- BOUTON PRECEDENT -->
+
+        <button class="arrow left">
+            ❮
+        </button>
+    @if (loading()) {
+        <div class="load">
+            <mat-spinner class="white-spinner" [diameter]="50" [strokeWidth]="5"></mat-spinner>
+        </div>
+
+
+        <!-- LIVRES -->
+    }@else {
+        <div class="book-container">
+
+            
+            
+            <!-- LIVRE 1 -->
+
+                @for (item of bookAndImage(); track item.book.id) {
+                <div class="book-card" (click)="goToDetailBook(item.book.id)">
+                    <img [src]="item.image">
+                    <div class="info">
+                        <span>
+                            {{item.category}}
+                        </span>
+                        <h3>
+                            {{item.book.title}}
+                        </h3>
+                        <p>
+                            {{item.author}}
+                        </p>
+                        <div class="bottom">
+                            <strong>
+                                Niveau {{item.book.level}}
+                            </strong>
+                            <button>
+                                🛒
+                            </button>
+                        </div>
+                    </div>
+                </div>     
+                }
+            
+
+
+        </div>
+    }
+
+
+
+
+
+        <!-- BOUTON SUIVANT -->
+
+
+        <button class="arrow right">
+
+            ❯
+
+        </button>
+
+
+
+    </div>
+
+
+
+
+    <!-- PAGINATION -->
+
+    <div class="pagination">
+
+
+        @for (item of numbers(); track item) {
+            <div>
+                {{item}}
+            </div>
+        }
+
+
+    </div>
+
+
+
+</section>

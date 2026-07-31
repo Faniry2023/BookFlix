@@ -1,0 +1,92 @@
+.container{
+    cursor: pointer;
+    width: 350px;
+    height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: rgba(70, 65, 0, 0.856);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 5px 5px gray;
+    transition: all 0.3s ease;
+}
+.container .img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+    img{
+        width: auto;
+        height: 100%;
+    }
+    p{
+        bottom: -100%;
+        padding: 15px 5px;
+        position: absolute;
+        z-index: 3;
+        font-size: 18px;
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.685);
+        color: white;
+        transition: all 0.5s ease;
+        line-height: 1.4;
+        letter-spacing: 2px;
+    }
+}
+.container:hover{
+    box-shadow: 0 0 15px 5px black;
+    .img p{
+        bottom: -18px;
+    }
+}
+.container .info{
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.container .info .titre h1{
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: white;
+    margin: 0;
+}
+.container .info .btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 300px;
+    gap: 30px;
+    margin-bottom: 10px;
+    a{
+        text-align: center;
+        width: 250px;
+        cursor: pointer;
+        background-color: yellow;
+        color: rgba(70, 65, 0, 0.856);
+        padding: 5px 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    a:hover{
+        letter-spacing: 3px;
+    }
+}
+.container .info .star{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    img{
+        width: 30px;
+        height: auto;
+    }
+}

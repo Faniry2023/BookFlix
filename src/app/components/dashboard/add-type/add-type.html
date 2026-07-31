@@ -1,0 +1,32 @@
+<div class="dialog-container">
+  <h2 mat-dialog-title>Ajouter un type</h2>
+
+  <mat-dialog-content>
+    <form [formGroup]="typeForm" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Catégorie</mat-label>
+        <mat-select formControlName="id_category" placeholder="Sélectionner une catégorie">
+          @for (cat of categoryStore.categorys(); track cat.id) {
+            <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nom du type</mat-label>
+        <input matInput formControlName="name" placeholder="Ex: Manuel scolaire">
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button type="button" mat-button (click)="dialogRef.close()">Annuler</button>
+    <button type="button" mat-raised-button color="primary" [disabled]="typeForm.invalid" (click)="submit()">
+      @if(typeStore.isLoading()){
+        <mat-spinner class="white-spinner" [diameter]="20" [strokeWidth]="3"></mat-spinner>
+      }@else {
+        Ajouter
+      }
+    </button>
+  </mat-dialog-actions>
+</div>

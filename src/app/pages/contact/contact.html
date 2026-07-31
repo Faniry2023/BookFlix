@@ -1,0 +1,310 @@
+<app-header></app-header>
+<section class="contact-page">
+
+    <!-- ========================================= -->
+    <!-- HERO -->
+    <!-- ========================================= -->
+
+    <div class="contact-hero">
+
+        <span>DEVENEZ PARTENAIRE</span>
+
+        <h1>Publiez votre livre sur BOOKflix</h1>
+
+        <p>
+            Vous êtes auteur et souhaitez partager votre ouvrage avec une large
+            communauté de lecteurs ? BOOKflix vous permet de publier votre livre
+            sur sa plateforme et de générer des revenus en fonction de son succès.
+        </p>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- POURQUOI NOUS REJOINDRE -->
+    <!-- ========================================= -->
+
+    <div class="advantages">
+
+        <div class="adv-card">
+
+            <div class="icon">📚</div>
+
+            <h3>Une grande visibilité</h3>
+
+            <p>
+                Faites découvrir votre livre à des milliers de lecteurs passionnés.
+            </p>
+
+        </div>
+
+        <div class="adv-card">
+
+            <div class="icon">💰</div>
+
+            <h3>Revenus évolutifs</h3>
+
+            <p>
+                Vos revenus dépendent du nombre de consultations et de téléchargements.
+            </p>
+
+        </div>
+
+        <div class="adv-card">
+
+            <div class="icon">🔒</div>
+
+            <h3>Vous restez propriétaire</h3>
+
+            <p>
+                BOOKflix n'achète pas votre livre. Vous conservez tous vos droits.
+            </p>
+
+        </div>
+
+        <div class="adv-card">
+
+            <div class="icon">🤝</div>
+
+            <h3>Collaboration transparente</h3>
+
+            <p>
+                Les conditions de publication sont discutées directement avec notre équipe.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- COMMENT ÇA FONCTIONNE -->
+    <!-- ========================================= -->
+
+    <div class="steps">
+
+        <h2>Comment ça fonctionne ?</h2>
+
+        <div class="step-list">
+
+            <div class="step">
+
+                <div class="number">1</div>
+
+                <p>
+                    Remplissez le formulaire avec les informations de votre livre.
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <div class="number">2</div>
+
+                <p>
+                    Notre équipe analyse votre proposition et son adéquation avec BOOKflix.
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <div class="number">3</div>
+
+                <p>
+                    Nous vous contactons par email pour discuter des modalités de publication.
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <div class="number">4</div>
+
+                <p>
+                    Après accord, votre livre est intégré à la plateforme.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- FORMULAIRE -->
+    <!-- ========================================= -->
+
+    <div class="contact-form">
+
+        <div class="form-header">
+
+            <h2>Proposer un livre</h2>
+
+            <p>
+                Seules les informations concernant votre ouvrage sont demandées.
+                Le livre sera demandé ultérieurement après validation de votre proposition.
+            </p>
+
+        </div>
+
+        <form [formGroup]="contactForm" (ngSubmit)="submit()">
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label>Nom</label>
+
+                    <input
+                        type="text"
+                        placeholder="Votre nom" formControlName="firstname">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Prénom</label>
+
+                    <input
+                        type="text"
+                        placeholder="Votre prénom" formControlName="lastname">
+
+                </div>
+                <div class="form-group">
+
+                    <label>Pays</label>
+
+                    <input
+                        type="text"
+                        placeholder="Votre pays" formControlName="country">
+
+                </div>
+
+            </div>
+
+
+
+            <div class="row">
+
+                <div class="form-group full">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        placeholder="Votre adresse email" formControlName="email">
+
+                </div>
+
+            </div>
+
+
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label>Titre du livre</label>
+
+                    <input
+                        type="text"
+                        placeholder="Titre de votre ouvrage" formControlName="title">
+
+                </div>
+                <div class="form-group">
+
+                    <label>Catégorie du livre</label>
+
+                    <input
+                        type="text"
+                        placeholder="catégorie de votre ouvrage" formControlName="category">
+
+                </div>
+
+            </div>
+
+
+
+            <div class="row">
+
+                <div class="form-group full">
+
+                    <label>Résumé du livre</label>
+
+                    <textarea
+                        rows="8"
+                        formControlName="abstract"
+                        placeholder="Présentez votre livre, son contenu, son objectif et les lecteurs auxquels il est destiné..."></textarea>
+
+                </div>
+
+            </div>
+
+            @if(isMessage()){
+              <div class="info-mes">
+                  <h1>Votre demande a bien été envoyée</h1>
+                    <h4>Veuillez vérifier votre adresse email</h4>
+              </div>
+            }
+
+    @if(contactStore.isLoading()){
+        <mat-spinner class="white-spinner" [diameter]="40" [strokeWidth]="5"></mat-spinner>
+    }@else{        
+        <button type="submit">
+                    Envoyer la proposition
+        </button>
+    }
+        </form>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- INFORMATION -->
+    <!-- ========================================= -->
+
+    <div class="information">
+
+        <h2>Informations importantes</h2>
+
+        <div class="info-card">
+
+            <p>
+
+                ✔ BOOKflix n'achète pas les livres proposés.
+
+            </p>
+
+            <p>
+
+                ✔ Les auteurs conservent la propriété de leurs œuvres.
+
+            </p>
+
+            <p>
+
+                ✔ Après étude de votre proposition, notre équipe vous contactera
+                par email afin de discuter des conditions de publication et du
+                pourcentage de rémunération.
+
+            </p>
+
+            <p>
+
+                ✔ Les revenus sont calculés selon les consultations et les
+                téléchargements réalisés par les lecteurs sur la plateforme.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<app-footer></app-footer>

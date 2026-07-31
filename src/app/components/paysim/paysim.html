@@ -1,0 +1,41 @@
+<div class="payment-dialog">
+
+  <h2 class="niveau">Abonnement niveau {{ data.level }}</h2>
+  <p class="prix">{{ data.price | number }} Ar / mois</p>
+
+  <div class="qr-container">
+    @if (!paysimStore.isValide() && !paysimStore.error()) {
+      <canvas #qrCanvas></canvas>
+    }
+
+    @if (paysimStore.isValide()) {
+      <div class="status-success">
+        <span class="icon">✅</span>
+        <p>Paiement confirmé !</p>
+      </div>
+    }
+
+    @if (paysimStore.error()) {
+      <div class="status-error">
+        <span class="icon">❌</span>
+        <p>{{ paysimStore.error() }}</p>
+      </div>
+    }
+  </div>
+
+  @if (!paysimStore.isValide() && !paysimStore.error()) {
+    <div class="loading-row">
+      <mat-spinner diameter="20"></mat-spinner>
+      <span>Paiement en attente...</span>
+    </div>
+
+    <p class="instructions">
+      Veuillez vous connecter à PaySim et scanner ce code pour payer.
+    </p>
+  }
+
+  <div class="actions">
+    <button type="button" (click)="cancel()">Annuler</button>
+  </div>
+
+</div>
