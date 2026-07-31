@@ -1,0 +1,55 @@
+.payment-dialog {
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.niveau {
+  color: #d4af37;
+  margin: 0;
+}
+
+.prix {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: white;
+  margin: 0 0 8px;
+}
+
+.qr-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+}
+
+.qr-container canvas {
+  border-radius: 8px;
+}
+
+.status-success .icon,
+.status-error .icon {
+  font-size: 2.5rem;
+}
+
+.loading-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #ccc;
+}
+
+.instructions {
+  color: #999;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}

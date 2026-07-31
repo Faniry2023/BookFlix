@@ -1,0 +1,16 @@
+:host{
+    display:block;
+    width:100%;
+    overflow-x:hidden;
+}
+html, body{
+  overflow-y: scroll; /* garde le scroll actif */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer / vieux Edge */
+}
+main{
+    width:100%;
+    overflow-x:hidden;
+    overflow-y: hidden;
+    background-color: #111;
+}

@@ -1,0 +1,78 @@
+<div class="book-detail-layout">
+
+  <!-- Barre latérale gauche -->
+  <aside class="book-sidebar">
+    @if (bookStore.bookSelected(); as item) {
+      <img [src]="item.image" [alt]="item.book.title" class="book-cover">
+
+      <h1 class="book-title">{{ item.book.title }}</h1>
+
+      <p class="book-description">{{ item.book.description }}</p>
+
+      <div class="book-meta">
+        <div class="meta-row">
+          <span class="meta-label">Auteur</span>
+          <span class="meta-value">{{ item.author }}</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Catégorie</span>
+          <span class="meta-value">{{ item.category }}</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Type</span>
+          <span class="meta-value">{{ item.category }}</span>
+        </div>
+      </div>
+
+      <!-- Le bouton est toujours dans le DOM ; c'est toi qui gères sa visibilité -->
+       @if (isDown()) {
+          <button class="download-btn" (click)="downloadBook()">
+            📥 Télécharger
+          </button>
+       }
+
+        <button class="download-btn" (click)="goToBooks()">
+          📥 Accueil
+        </button>
+    }
+  </aside>
+
+  <!-- Zone de lecture -->
+  <main class="book-reader">
+    @if(isAuthorize()){
+      @if (isLoadingPdf()) {
+        
+        <div class="reader-loading">
+          <mat-spinner class="white-spinner" [diameter]="50" [strokeWidth]="5"></mat-spinner>
+          Chargement du livre...
+        </div>
+      }
+
+      @if (loadError()) {
+        <div class="reader-error">Impossible de charger ce livre.</div>
+      }
+
+      @if (pdfSrc() && !isLoadingPdf()) {
+        <ngx-extended-pdf-viewer
+          [src]="pdfSrc()!"
+          [showToolbar]="true"
+          [showSecondaryToolbarButton]="false"
+          [showDownloadButton]="false"
+          [showPrintButton]="false"
+          [showOpenFileButton]="false"
+          [textLayer]="false"
+          [height]="'100%'">
+      </ngx-extended-pdf-viewer>
+      }
+    }@else {
+      <div class="not">
+        <h1>BOOkFlix</h1>
+        <h2>Bonjour {{userStore.user()?.firstname}} {{userStore.user()?.lastname}}</h2>
+        <p>Passez dès maintenant à un abonnement supérieur pour accéder à ce livre et profiter de tous nos contenus. Merci de votre confiance !</p>
+        <button (click)="updateSub()">Mettre à niveau mon abonnement</button>
+      </div>
+    }
+
+  </main>
+
+</div>

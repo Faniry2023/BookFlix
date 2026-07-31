@@ -1,59 +1,148 @@
 # BookFlix
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.8.
+BookFlix est une application web Angular 20 dédiée à la consultation et à la gestion de livres, auteurs, catégories, types, abonnements et contacts. Le projet utilise Angular Material, RxJS, NgRx Signals et plusieurs services pour l’intégration avec une API backend.
 
-## Development server
+## Prérequis
 
-To start a local development server, run:
+Avant de lancer le projet, assurez-vous d’avoir installé :
+
+- Node.js 20.x ou 22.x
+- npm 10+
+- Git
+- Un navigateur moderne
+- Optionnel : Google Chrome ou Chromium pour exécuter les tests Karma
+
+### Installation de Node.js
+
+Si Node.js n’est pas installé :
+
+- Télécharger la dernière version LTS sur https://nodejs.org/
+- Vérifier l’installation avec :
+
+```bash
+node -v
+npm -v
+```
+
+## Installation de l’outil Angular CLI
+
+Si Angular CLI n’est pas déjà installé globalement :
+
+```bash
+npm install -g @angular/cli@20
+```
+
+## Installation du projet
+
+Depuis la racine du projet :
+
+```bash
+cd BookFlix
+npm install
+```
+
+Cette commande installe toutes les dépendances définies dans le fichier package.json.
+
+## Lancer l’application en mode développement
+
+```bash
+npm start
+```
+
+Ou, si vous préférez utiliser Angular CLI directement :
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+L’application sera disponible à l’adresse :
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+L’interface se recharge automatiquement lors des modifications du code.
+
+## Construire l’application pour la production
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+Le build sera généré dans le dossier dist/.
 
-To build the project run:
+## Exécuter les tests
 
 ```bash
-ng build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Les tests sont exécutés avec Karma et Jasmine. Si Chrome n’est pas détecté, il faudra installer Google Chrome ou Chromium et vérifier que l’environnement le trouve correctement.
 
-## Running unit tests
+## Structure du projet
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Voici la structure principale du projet :
+
+- src/app/components : composants UI (header, footer, bannière, livres, auteurs, catégories, etc.)
+- src/app/pages : pages principales de l’application (accueil, détails du livre, liste des livres, connexion, inscription, abonnement, dashboard)
+- src/app/services : services pour les appels API et les interactions métiers
+- src/app/models : modèles TypeScript
+- src/app/store : gestion d’état local
+- src/custom-theme.scss : thème Material personnalisé
+
+## API backend et configuration
+
+Le frontend utilise une API backend accessible à l’URL suivante dans le code :
+
+```text
+https://localhost:7085/
+```
+
+Si votre collègue travaille avec un autre backend, il faudra adapter les URLs de base dans les fichiers de services situés dans le dossier :
+
+- src/app/services/
+
+Sans backend disponible, certaines fonctionnalités dépendantes de l’API ne fonctionneront pas correctement.
+
+## Dépannage courant
+
+### 1. La commande ng n’est pas reconnue
 
 ```bash
-ng test
+npm install -g @angular/cli@20
 ```
 
-## Running end-to-end tests
+### 2. Erreur de dépendances ou modules manquants
 
-For end-to-end (e2e) testing, run:
+Supprimer les dépendances installées puis réinstaller :
 
 ```bash
-ng e2e
+rm -rf node_modules package-lock.json
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Sur Windows PowerShell, vous pouvez utiliser :
 
-## Additional Resources
+```powershell
+Remove-Item -Recurse -Force node_modules, package-lock.json
+npm install
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### 3. Le site ne s’affiche pas
+
+Vérifier que :
+
+- le serveur est bien lancé avec npm start
+- l’URL est correcte : http://localhost:4200/
+- le backend est accessible si l’application dépend de données API
+
+## Résumé rapide pour un collègue
+
+```bash
+git clone <url-du-repo>
+cd BookFlix
+npm install
+npm start
+```
+
+Ensuite ouvrir : http://localhost:4200/

@@ -1,0 +1,23 @@
+<div class="dialog-container">
+  <h2 mat-dialog-title>Ajouter une catégorie</h2>
+
+  <mat-dialog-content>
+    <form [formGroup]="categoryForm" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Nom de la catégorie</mat-label>
+        <input matInput formControlName="name" placeholder="Ex: Éducation">
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button type="button" mat-button (click)="dialogRef.close()">Annuler</button>
+    <button type="button" mat-raised-button color="primary" [disabled]="categoryForm.invalid" (click)="submit()">
+      @if(categoryStore.isLoading()){
+        <mat-spinner class="white-spinner" [diameter]="20" [strokeWidth]="3"></mat-spinner>
+      }@else {
+          Ajouter
+      }
+    </button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,198 @@
+<!-- ===================================================== -->
+<!-- HEADER -->
+<!-- ===================================================== -->
+
+<header class="header">
+
+    <!-- ================= LOGO ================= -->
+
+    <div class="logo">
+
+        <img src="assets/book.ico" alt="BOOKflix Logo">
+
+        <div class="logo-text">
+
+            <h2>BOOKflix</h2>
+
+            <span>Read • Discover • Inspire</span>
+
+        </div>
+
+    </div>
+
+    <!-- ================= NAVIGATION ================= -->
+    @if (!hideNavBar()) {
+        <nav>
+
+            <a [class.active]="pageStore.page() == 'home'" (click)="changePage('home')">Accueil</a>
+
+            <a  [class.active]="pageStore.page() == 'list'" (click)="changePage('list')">Livres</a>
+
+            <a [class.active]="pageStore.page() == 'author'" (click)="changePage('author')">Author</a>
+
+            <a [class.active]="pageStore.page() == 'category'" (click)="changePage('category')">Catégorie</a>
+            <a [class.active]="pageStore.page() == 'subscription'" (click)="changePage('subscription')">Abonnement</a>
+            <a [class.active]="pageStore.page() == 'contact'" (click)="changePage('contact')">Nous contacter</a>
+
+        </nav>
+    }@else {
+        <nav>
+            <a [class.active]="pageStore.page() == 'home'" (click)="changePage('home')">Accueil</a>
+        </nav>
+    }
+
+    <!-- ================= ACTIONS ================= -->
+
+    <div class="actions">
+
+        <!-- Recherche -->
+
+        <!-- ================= RECHERCHE ================= -->
+
+    <div class="search">
+
+        <!-- Catégorie -->
+
+        <select>
+
+            <option>Toutes les catégories</option>
+
+            <option>Roman</option>
+
+            <option>Informatique</option>
+
+            <option>Science</option>
+
+            <option>Biographie</option>
+
+            <option>Histoire</option>
+
+            <option>Manga</option>
+
+            <option>Économie</option>
+
+            <option>Éducation</option>
+
+            <option>Sport</option>
+
+        </select>
+
+        <!-- Champ de recherche -->
+
+        <input
+            type="text"
+            placeholder="Rechercher un livre..."
+        >
+
+        <button>
+
+            <mat-icon class="icon">search</mat-icon>
+
+        </button>
+
+    </div>
+
+        <!-- Favoris -->
+
+        <button class="icon-btn">
+
+            ❤
+
+        </button>
+
+        <!-- Notifications -->
+
+        <button class="icon-btn">
+
+            <i class="fas fa-bell"></i>
+
+        </button>
+
+        <!-- Profil -->
+        @if(userStore.loading()){
+            <mat-spinner class="white-spinner" [diameter]="20" [strokeWidth]="3"></mat-spinner>
+        }@else {
+            @if (userStore.isLogged()) {
+                <div class="profile" (click)="show()">
+
+                    <mat-icon class="icon">person</mat-icon>
+
+                </div>
+            }@else {
+                <button class="login-btn" type="button" (click)="goTo('/login')">
+                    Se connecter
+                </button>
+            }
+        }
+    </div>
+
+</header>
+
+<!-- ========================================= -->
+<!-- MENU PROFIL -->
+<!-- À coller juste après </header> -->
+<!-- ========================================= -->
+
+<div class="profile-menu" [class.show]="profil_show()">
+
+    <div class="profile-header">
+
+        <img src="assets/pin.jpg" alt="">
+
+        <div>
+
+            <h3>{{userStore.user()?.firstname}}</h3>
+
+            <span>{{userStore.user()?.lastname}}</span>
+
+        </div>
+
+    </div>
+
+    <div class="profile-links">
+
+        <a>
+
+            <span>👤</span>
+
+            Mon compte
+
+        </a>
+
+        <a>
+
+            <span>🔒</span>
+
+            Confidentialité
+
+        </a>
+
+        <a (click)="goTo('/subscription')">
+
+            <span>⭐</span>
+
+            Abonnement
+
+        </a>
+        @if(userStore.user()?.isAdmin){
+            <a (click)="goTo('/dashboard')">
+
+                <span>⭐</span>
+
+                Dashboard
+
+            </a>
+        }
+    </div>
+
+    <button class="logout-btn disable" type="button" (click)="logout()"
+    [style]="(userStore.loading()) ? 'background:transparent;border:2px gray solid; color: gray' : ''"
+    [disabled]="userStore.loading()">
+        @if(userStore.loading()){
+            <mat-spinner class="white-spinner" [diameter]="20" [strokeWidth]="3"></mat-spinner>
+        }@else{
+            Déconnexion
+        }
+    </button>
+
+</div>

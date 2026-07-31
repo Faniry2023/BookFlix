@@ -1,0 +1,197 @@
+<section class="login-page">
+
+    <!-- ========================================= -->
+    <!-- PARTIE GAUCHE -->
+    <!-- ========================================= -->
+
+    <div class="login-left">
+
+        <div class="overlay"></div>
+
+        <div class="left-content">
+
+            <h1><img src="assets/book.ico" width="60" height="60" alt=""> BOOKflix</h1>
+
+            <h2>
+                La bibliothèque numérique nouvelle génération
+            </h2>
+
+            <p>
+                Découvrez des milliers de livres, apprenez à votre rythme
+                et développez vos connaissances grâce à une plateforme
+                moderne, simple et accessible.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <span>✔</span>
+                    <p>Plus de 10 000 livres disponibles</p>
+                </div>
+
+                <div class="feature">
+                    <span>✔</span>
+                    <p>Classement par niveau d'apprentissage</p>
+                </div>
+
+                <div class="feature">
+                    <span>✔</span>
+                    <p>Des centaines d'auteurs célèbres</p>
+                </div>
+
+                <div class="feature">
+                    <span>✔</span>
+                    <p>Lecture simple et rapide</p>
+                </div>
+
+                <div class="feature">
+                    <span>✔</span>
+                    <p>Bibliothèque disponible 24h/24</p>
+                </div>
+
+            </div>
+
+            <div class="quote">
+
+                <h3>
+                    « Un lecteur vit mille vies avant de mourir.
+                    Celui qui ne lit jamais n'en vit qu'une seule. »
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- PARTIE DROITE -->
+    <!-- ========================================= -->
+
+    <div class="login-right">
+
+        <div class="login-card">
+
+            <h2>Connexion</h2>
+
+            <p>
+                Connectez-vous pour accéder à votre bibliothèque.
+            </p>
+
+            <form [formGroup]="loginForm" (ngSubmit)="submit()">
+
+                <div class="form-group">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        placeholder="Votre adresse email"
+                        formControlName="email">
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label>Mot de passe</label>
+
+                    <div class="password-box">
+
+                        <input
+                            [type]="showPassword() ? 'text' : 'password'"
+                            placeholder="Votre mot de passe"
+                            formControlName="password">
+
+                        <a
+                            type="button"
+                            class="eye"
+                            (click)="togglePassword()">
+
+                            <mat-icon>
+                                {{showPassword() ? 'visibility_off' : 'visibility'}}
+                            </mat-icon>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="remember">
+
+                    <label>
+
+                        <input type="checkbox" formControlName="remember">
+
+                        Se souvenir de moi
+
+                    </label>
+
+                    <a href="#">
+
+                        Mot de passe oublié ?
+
+                    </a>
+
+                </div>
+
+
+
+                <button type="submit" 
+                style="display: flex; justify-content: center; align-items: center;"
+                [style]="(loginForm.invalid || userStore.loading()) ? 'background:transparent;border:2px gray solid; color: gray' : ''"
+                [disabled]="loginForm.invalid || userStore.loading()">
+
+                    @if(userStore.loading() && loginForm.valid){
+                        <mat-spinner class="white-spinner" [diameter]="20" [strokeWidth]="3"></mat-spinner>
+                    }@else {
+                        Se connecter
+                    }
+
+                </button>
+
+            </form>
+
+            @if (userStore.isError()) {
+                <div class="error-msg">
+                    {{userStore.error()}}
+                </div>
+            }
+
+            <div class="separator">
+
+                <span>OU</span>
+
+            </div>
+
+
+
+            <button class="register" (click)="goToSignin()" type="button">
+
+                Créer un compte
+
+            </button>
+            
+
+
+            <div class="footer-text">
+
+                <p>
+
+                    © 2026 BOOKflix
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <app-header></app-header>
+    <main class="home">
+        <app-hero></app-hero>
+        <div appScrollReveal>
+            <app-categorie></app-categorie>
+        </div>
+        <div appScrollReveal [delay]="100">
+            <app-best-seller></app-best-seller>
+        </div>
+        <div appScrollReveal [delay]="200">
+         <app-new-books></app-new-books>
+        </div>
+        <div appScrollReveal [delay]="300">
+            <app-authors></app-authors>
+        </div>
+    </main>
+    <app-footer></app-footer>
+</body>
+</html>

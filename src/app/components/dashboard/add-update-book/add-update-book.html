@@ -1,0 +1,131 @@
+<div class="dialog-container">
+
+  <h2>Ajouter un livre</h2>
+
+  <form [formGroup]="bookForm" (ngSubmit)="submit()">
+
+    <!-- ================================= -->
+    <!-- APERÇU IMAGE (en haut) -->
+    <!-- ================================= -->
+    @if (imagePreviewUrl()) {
+      <div class="image-preview">
+        <img [src]="imagePreviewUrl()" alt="Aperçu couverture">
+        <button type="button" mat-icon-button class="remove-btn" (click)="removeImage()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    }
+
+    <!-- ================================= -->
+    <!-- AUTEUR -->
+    <!-- ================================= -->
+    <mat-form-field appearance="outline">
+      <mat-label>Auteur</mat-label>
+      <mat-select formControlName="id_author" placeholder="Sélectionner une catégorie">
+        @for (author of authorStore.authors(); track author.id) {
+        <mat-option [value]="author.id">{{ author.name }}</mat-option>
+        }
+    </mat-select>
+    </mat-form-field>
+
+    <!-- ================================= -->
+    <!-- CATEGORIE -->
+    <!-- ================================= -->
+    <mat-form-field appearance="outline">
+    <mat-label>Catégorie</mat-label>
+    <mat-select formControlName="id_category" placeholder="Sélectionner une catégorie"
+                (selectionChange)="onCategoryChange($event.value)">
+        @for (cat of categoryStore.categorys(); track cat.id) {
+        <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+        }
+    </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+    <mat-label>Type</mat-label>
+    <mat-select formControlName="id_type" placeholder="Sélectionner un type">
+        @for (type of typeStore.typeofcategory(); track type.id) {
+        <mat-option [value]="type.id">{{ type.name }}</mat-option>
+        }
+    </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+    <mat-label>Niveau</mat-label>
+    <mat-select formControlName="level" placeholder="Sélectionner un niveau">
+        @for (l of levelValue(); track $index) {
+        <mat-option [value]="l">{{ l }}</mat-option>
+        }
+    </mat-select>
+    </mat-form-field>
+
+    <!-- ================================= -->
+    <!-- TITRE -->
+    <!-- ================================= -->
+    <mat-form-field appearance="outline">
+      <mat-label>Titre du livre</mat-label>
+      <input matInput formControlName="title">
+    </mat-form-field>
+
+    <!-- ================================= -->
+    <!-- DESCRIPTION -->
+    <!-- ================================= -->
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <textarea matInput rows="5" formControlName="description"></textarea>
+    </mat-form-field>
+
+    <!-- ================================= -->
+    <!-- IMAGE -->
+    <!-- ================================= -->
+    <div class="upload-box">
+      <input hidden type="file" #imageInput accept="image/png,image/jpeg,image/webp" (change)="selectImage($event)">
+
+      <button type="button" mat-raised-button (click)="imageInput.click()">
+        <mat-icon>cloud_upload</mat-icon>
+        Image couverture
+      </button>
+
+      @if (imageFile()) {
+        <p>{{ imageFile()!.name }}</p>
+      }
+
+      <small>Formats acceptés : JPG, PNG, WEBP</small>
+    </div>
+
+    <!-- ================================= -->
+    <!-- PDF -->
+    <!-- ================================= -->
+    <div class="upload-box">
+      <input hidden type="file" #pdfInput accept="application/pdf" (change)="selectPdf($event)">
+
+      <button type="button" mat-raised-button (click)="pdfInput.click()">
+        <mat-icon>picture_as_pdf</mat-icon>
+        Livre PDF
+      </button>
+
+      @if (pdfName()) {
+        <p>{{ pdfName() }}</p>
+      }
+
+      <small>Format accepté : PDF uniquement</small>
+    </div>
+
+    <!-- ================================= -->
+    <!-- ACTION -->
+    <!-- ================================= -->
+    <div class="actions">
+      <button type="button" mat-button (click)="close()">Annuler</button>
+      <button type="submit" mat-raised-button color="primary" [disabled]="!canSubmit()">
+        @if(bookStore.isLoading()){
+          <mat-spinner class="white-spinner" [diameter]="20" [strokeWidth]="3"></mat-spinner>
+        }@else {
+          @if (updateBook()) {
+            Modifier
+          }@else {
+            Ajouter
+          }
+        }
+      </button>
+    </div>
+
+  </form>
+</div>
